@@ -1,0 +1,162 @@
+<div class="kanban-container container-fluid mt-3">
+
+  <div class="row g-3">
+
+    <!-- ===================== TODO ===================== -->
+    <div class="col-xl-3 col-lg-4 col-md-6">
+      <div class="kanban-column border-danger">
+        <div class="kanban-header text-danger">TO DO ({{todo.length}})</div>
+
+        <div class="kanban-body">
+          <div *ngFor="let i of todo" class="issue-card" [routerLink]="['/owner/issue', i.id]">
+
+            <div class="issue-id">#{{i.id}}</div>
+
+            <div class="issue-title">{{i.summary}}</div>
+
+            <div class="issue-desc">{{i.description}}</div>
+
+           <div class="issue-footer d-flex align-items-center justify-content-between mt-2">
+
+              <!-- PRIORITY -->
+              <span class="badge priority" [ngClass]="i.priority.toLowerCase()">
+                {{ i.priority }}
+              </span>
+
+              <!-- AVATAR + NAME -->
+              <div class="assignee-box" [title]="assigneeMap.get(i.assignee)">
+
+                <div class="avatar" [style.background]="getAvatarColor(assigneeMap.get(i.assignee))">
+                  {{ getInitials(assigneeMap.get(i.assignee)) }}
+                </div>
+
+                <span class="assignee-first">
+                  {{ getFirstName(assigneeMap.get(i.assignee)) }}
+                </span>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ===================== DEVELOPMENT ===================== -->
+    <div class="col-lg-3 col-md-6">
+      <div class="kanban-column border-warning">
+        <div class="kanban-header text-warning">DEVELOPMENT ({{dev.length}})</div>
+
+        <div class="kanban-body">
+          <div *ngFor="let i of dev" class="issue-card" [routerLink]="['/owner/issue', i.id]">
+
+            <div class="issue-id">#{{i.id}}</div>
+            <div class="issue-title">{{i.summary}}</div>
+            <div class="issue-desc">{{i.description}}</div>
+
+             <div class="issue-footer d-flex align-items-center justify-content-between mt-2">
+
+              <!-- PRIORITY -->
+              <span class="badge priority" [ngClass]="i.priority.toLowerCase()">
+                {{ i.priority }}
+              </span>
+
+              <!-- AVATAR + NAME -->
+              <div class="assignee-box" [title]="assigneeMap.get(i.assignee)">
+
+                <div class="avatar" [style.background]="getAvatarColor(assigneeMap.get(i.assignee))">
+                  {{ getInitials(assigneeMap.get(i.assignee)) }}
+                </div>
+
+                <span class="assignee-first">
+                  {{ getFirstName(assigneeMap.get(i.assignee)) }}
+                </span>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ===================== TESTING ===================== -->
+    <div class="col-lg-3 col-md-6">
+      <div class="kanban-column border-info">
+        <div class="kanban-header text-info">TESTING ({{testing.length}})</div>
+
+        <div class="kanban-body">
+          <div *ngFor="let i of testing" class="issue-card" [routerLink]="['/owner/issue', i.id]">
+
+            <div class="issue-id">#{{i.id}}</div>
+            <div class="issue-title">{{i.summary}}</div>
+            <div class="issue-desc">{{i.description}}</div>
+
+              <div class="issue-footer d-flex align-items-center justify-content-between mt-2">
+
+              <!-- PRIORITY -->
+              <span class="badge priority" [ngClass]="i.priority.toLowerCase()">
+                {{ i.priority }}
+              </span>
+
+              <!-- AVATAR + NAME -->
+              <div class="assignee-box" [title]="assigneeMap.get(i.assignee)">
+
+                <div class="avatar" [style.background]="getAvatarColor(assigneeMap.get(i.assignee))">
+                  {{ getInitials(assigneeMap.get(i.assignee)) }}
+                </div>
+
+                <span class="assignee-first">
+                  {{ getFirstName(assigneeMap.get(i.assignee)) }}
+                </span>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ===================== COMPLETED ===================== -->
+    <div class="col-lg-3 col-md-6">
+      <div class="kanban-column border-success">
+        <div class="kanban-header text-success">COMPLETED ({{done.length}})</div>
+
+        <div class="kanban-body">
+          <div *ngFor="let i of done" class="issue-card" [routerLink]="['/owner/issue', i.id]">
+
+            <div class="issue-id">#{{i.id}}</div>
+            <div class="issue-title">{{i.summary}}</div>
+            <div class="issue-desc">{{i.description}}</div>
+            <div class="issue-footer d-flex align-items-center justify-content-between mt-2">
+
+              <!-- PRIORITY -->
+              <span class="badge priority" [ngClass]="i.priority.toLowerCase()">
+                {{ i.priority }}
+              </span>
+
+              <!-- AVATAR + NAME -->
+              <div class="assignee-box" [title]="assigneeMap.get(i.assignee)">
+
+                <div class="avatar" [style.background]="getAvatarColor(assigneeMap.get(i.assignee))">
+                  {{ getInitials(assigneeMap.get(i.assignee)) }}
+                </div>
+
+                <span class="assignee-first">
+                  {{ getFirstName(assigneeMap.get(i.assignee)) }}
+                </span>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

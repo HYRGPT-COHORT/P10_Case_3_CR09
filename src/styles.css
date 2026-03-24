@@ -1,0 +1,31 @@
+/* ===== APP LAYOUT ===== */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* prevent page scroll */
+}
+
+
+
+.app-layout {
+    display: flex;
+    height: 100vh;
+    background: #f4f6f9;
+}
+
+/* Sidebar fixed width */
+app-owner-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+/* Main content scroll only */
+.app-content {
+    flex: 1;
+    overflow-y: auto;
+    height: 100vh;
+}

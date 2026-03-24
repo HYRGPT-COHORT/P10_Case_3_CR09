@@ -1,0 +1,34 @@
+<div class="filter-bar d-flex gap-3 align-items-center p-3 rounded-3 shadow-lg border border-warning-subtle">
+
+  <!-- 🔍 SEARCH WITH FLOATING LABEL STYLE -->
+  <div class="search-group flex-grow-1 position-relative">
+    <i class="bi bi-search position-absolute top-50 start-3 translate-middle-y text-warning"></i>
+    <input class="form-control custom-input ps-5"
+           placeholder="Search issues..."
+           [(ngModel)]="searchText"
+           (input)="emitFilters()">
+  </div>
+
+  <!-- 👤 ASSIGNEE -->
+  <div class="select-wrapper">
+    <select class="form-select custom-select"
+            [(ngModel)]="selectedAssignee"
+            (change)="emitFilters()">
+      <option value="">👤 All Assignees</option>
+      <option *ngFor="let a of assignees" [value]="a.userId">{{ a.name }}</option>
+    </select>
+  </div>
+
+  <!-- ⚡ PRIORITY -->
+  <div class="select-wrapper">
+    <select class="form-select custom-select"
+            [(ngModel)]="selectedPriority"
+            (change)="emitFilters()">
+      <option value="">⚡ All Priorities</option>
+      <option value="LOW" class="text-info">LOW</option>
+      <option value="MEDIUM" class="text-warning">MEDIUM</option>
+      <option value="HIGH" class="text-danger">HIGH</option>
+    </select>
+  </div>
+
+</div>

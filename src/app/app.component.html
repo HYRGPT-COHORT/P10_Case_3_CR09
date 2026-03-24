@@ -1,0 +1,14 @@
+<div class="app-layout">
+    <!-- Permanent Sidebar -->
+    <app-owner-sidebar *ngIf="showSidebar" [user]="user"></app-owner-sidebar>
+
+    <!-- Main Content -->
+<main class="app-content">
+
+    <div class="app-root">
+
+        <router-outlet></router-outlet>
+    </div>
+</main>
+    
+</div>

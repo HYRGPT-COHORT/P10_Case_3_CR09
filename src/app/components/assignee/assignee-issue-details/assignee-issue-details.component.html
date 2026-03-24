@@ -1,0 +1,72 @@
+<div class="container mt-4" *ngIf="issue">
+
+  <div class="card shadow-sm p-4">
+
+    <!-- 🔥 TITLE -->
+    <h4 class="fw-bold mb-3">
+      {{ issue.summary }}
+    </h4>
+
+    <!-- 🔥 DESCRIPTION -->
+    <div class="mb-4">
+      <h6 class="text-muted">Description</h6>
+      <p>{{ issue.description || '-' }}</p>
+    </div>
+
+    <!-- 🔥 STATUS DROPDOWN -->
+    <div class="mb-4">
+
+      <label class="fw-semibold mb-1">Status</label>
+
+      <select class="form-select w-auto"
+              [(ngModel)]="selectedStatus">
+
+        <option *ngFor="let s of statuses" [value]="s">
+          {{ s }}
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- 🔥 DETAILS GRID -->
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <strong>Type:</strong> {{ issue.type }}
+      </div>
+
+      <div class="col-md-6">
+        <strong>Priority:</strong> {{ issue.priority }}
+      </div>
+
+      <div class="col-md-6">
+        <strong>Sprint:</strong> {{ issue.sprint || '-' }}
+      </div>
+
+      <div class="col-md-6">
+        <strong>Story Points:</strong> {{ issue.storyPoint || '-' }}
+      </div>
+
+      <div class="col-md-12">
+        <strong>Tags:</strong> {{ issue.tags || '-' }}
+      </div>
+
+    </div>
+
+    <!-- 🔥 SAVE BUTTON -->
+    <div class="text-center mt-4">
+
+      <button class="btn btn-warning px-4"
+              (click)="saveStatus()"
+              [disabled]="!statusChanged">
+
+        Save Updates
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

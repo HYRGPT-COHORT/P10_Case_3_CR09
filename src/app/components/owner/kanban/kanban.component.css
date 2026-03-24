@@ -1,0 +1,159 @@
+
+.kanban-container {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Column */
+
+.kanban-column {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 10px;
+  height: 75vh;
+  display: flex;
+  flex-direction: column;
+  border-top: 4px solid;
+  transition: box-shadow 0.3s ease;
+}
+
+.kanban-column:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.kanban-header {
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Scroll area */
+
+.kanban-body {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+/* Issue card */
+
+.issue-card {
+  background: white;
+  border-radius: 10px;
+  padding: 7px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.issue-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  border-color: rgba(0,0,0,0.05);
+}
+
+/* Content */
+
+.issue-id {
+  font-size: 12px;
+  color: gray;
+  transition: color 0.2s ease;
+}
+
+.issue-card:hover .issue-id {
+  color: #333;
+}
+
+.issue-title {
+  font-weight: 600;
+  margin-top: 3px;
+  transition: color 0.2s ease;
+}
+
+.issue-card:hover .issue-title {
+  color: #0066cc;
+}
+
+.issue-desc {
+  font-size: 13px;
+  color: #555;
+  margin: 6px 0;
+}
+
+/* Footer */
+
+.issue-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Priority colors */
+
+.priority {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.priority:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.priority.high { background: #dc3545; }
+.priority.medium { background: #ffc107; color: black; }
+.priority.low { background: #198754; }
+
+.assignee {
+  font-size: 12px;
+  color: #666;
+}
+
+.assignee-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+  transition: transform 0.2s ease;
+}
+
+.assignee-box:hover {
+  transform: translateX(3px);
+}
+
+/* Avatar circle */
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.assignee-box:hover .avatar {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* First name text */
+.assignee-first {
+  max-width: 80px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #444;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.assignee-box:hover .assignee-first {
+  color: #000;
+}

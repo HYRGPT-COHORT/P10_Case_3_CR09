@@ -1,0 +1,212 @@
+<div class="container mt-4">
+
+  <!-- PAGE HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h4 class="fw-bold mb-0">
+      Issue <span class="text-muted">#{{issue.id}}</span>
+    </h4>
+
+    <button *ngIf="!editMode"
+            class="btn btn-outline-warning fw-semibold"
+            (click)="enableEdit()">
+      ✏️ Edit Issue
+    </button>
+
+  </div>
+
+  <div class="card shadow-sm border-0">
+
+    <div class="card-body" *ngIf="issue">
+
+      <!-- ================= VIEW MODE ================= -->
+      <div *ngIf="!editMode">
+
+        <!-- SUMMARY -->
+        <h5 class="fw-semibold mb-3">
+          {{ issue.summary }}
+        </h5>
+
+        <!-- BADGES -->
+        <div class="mb-3 d-flex flex-wrap gap-2">
+
+          <span class="badge bg-secondary">
+            {{ issue.type }}
+          </span>
+
+          <span class="badge"
+                [ngClass]="{
+                  'bg-danger': issue.priority === 'HIGH',
+                  'bg-warning text-dark': issue.priority === 'MEDIUM',
+                  'bg-info text-dark': issue.priority === 'LOW'
+                }">
+            {{ issue.priority }}
+          </span>
+
+          <span class="badge bg-dark">
+            {{ issue.status }}
+          </span>
+
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="mb-4">
+          <h6 class="text-muted fw-semibold">Description</h6>
+          <p class="mb-0">
+            {{ issue.description || 'No description provided.' }}
+          </p>
+        </div>
+
+        <!-- DETAILS GRID -->
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <div class="border rounded p-3 bg-light">
+              <div class="text-muted small">Project ID</div>
+              <div class="fw-semibold">{{ issue.projectId }}</div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="border rounded p-3 bg-light">
+
+  <div class="text-muted small">Assignee</div>
+
+  <div class="fw-semibold">
+    {{ getAssigneeName() }}
+
+    <div class="text-muted small">
+      {{ getAssigneeEmail() }}
+    </div>
+  </div>
+
+</div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="border rounded p-3 bg-light">
+              <div class="text-muted small">Story Points</div>
+              <div class="fw-semibold">{{ issue.storyPoint || '-' }}</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="border rounded p-3 bg-light">
+              <div class="text-muted small">Sprint</div>
+              <div class="fw-semibold">{{ issue.sprint || '-' }}</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="border rounded p-3 bg-light">
+              <div class="text-muted small">Tags</div>
+              <div class="fw-semibold">{{ issue.tags || '-' }}</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= EDIT MODE ================= -->
+      <form *ngIf="editMode" [formGroup]="form">
+
+        <h5 class="fw-semibold mb-3">Edit Issue</h5>
+
+        <!-- SUMMARY -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Summary</label>
+          <input class="form-control" formControlName="summary">
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea class="form-control"
+                    rows="3"
+                    formControlName="description"></textarea>
+        </div>
+
+        <!-- PRIORITY / STATUS / TYPE -->
+        <div class="row">
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Priority</label>
+            <select class="form-select" formControlName="priority">
+              <option *ngFor="let p of priorities" [value]="p">{{p}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Status</label>
+            <select class="form-select" formControlName="status">
+              <option *ngFor="let s of statuses" [value]="s">{{s}}</option>
+            </select>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label fw-semibold">Type</label>
+            <select class="form-select" formControlName="type">
+              <option *ngFor="let t of types" [value]="t">{{t}}</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- STORY / SPRINT -->
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Story Points</label>
+            <input type="number"
+                   class="form-control"
+                   formControlName="storyPoint">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Sprint</label>
+            <input class="form-control"
+                   formControlName="sprint">
+          </div>
+
+        </div>
+
+        <!-- ASSIGNEE -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Assign To</label>
+          <select class="form-select" formControlName="assignee">
+            <option *ngFor="let a of assignees" [value]="a.userId">
+              {{a.name}} ({{a.email}})
+            </option>
+          </select>
+        </div>
+
+        <!-- TAGS -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Tags</label>
+          <input class="form-control" formControlName="tags">
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="d-flex gap-2">
+
+          <button class="btn btn-success fw-semibold"
+                  (click)="updateIssue()">
+            ✔ Update Issue
+          </button>
+
+          <button class="btn btn-outline-secondary"
+                  (click)="cancelEdit()">
+            Cancel
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

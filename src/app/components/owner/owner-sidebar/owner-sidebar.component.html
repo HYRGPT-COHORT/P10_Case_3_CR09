@@ -1,0 +1,79 @@
+<div class="bg-dark text-white d-flex flex-column p-3"
+     style="width:260px; min-height:100vh;">
+
+  <!-- 🔥 PROFILE -->
+
+  <div class="text-center mb-3">
+
+    <img
+      [src]="user?.profile || 'assets/avatar.png'"
+      class="rounded-circle border border-3 border-warning mb-2"
+      width="80"
+      height="80"
+      style="object-fit: cover;"
+      alt="Profile"
+    >
+
+    <div class="fw-semibold">{{ user?.name }}</div>
+    <small class="text-light">{{ user?.email }}</small>
+
+  </div>
+
+  <hr class="border-secondary">
+
+  <!-- 🔥 STATS -->
+
+  <div class="mb-3">
+
+    <div class="d-flex justify-content-between mb-2">
+      <span>📁 Projects</span>
+      <span class="fw-bold">{{ projectCount }}</span>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <span>🐞 Issues</span>
+      <span class="fw-bold">{{ issueCount }}</span>
+    </div>
+
+  </div>
+
+  <hr class="border-secondary">
+
+  <!-- 🔥 NAVIGATION -->
+
+  <div class="d-grid gap-2">
+
+    <a routerLink="/owner/dashboard"
+       routerLinkActive="btn-warning text-dark"
+       class="btn btn-outline-light text-start">
+      📊 Project Dashboard
+    </a>
+
+    <a routerLink="/owner/create-project"
+       routerLinkActive="btn-warning text-dark"
+       class="btn btn-outline-light text-start">
+      ➕ Create Project
+    </a>
+
+    <a routerLink="/owner/create-issue"
+       routerLinkActive="btn-warning text-dark"
+       class="btn btn-outline-light text-start">
+      🐞 Create Issue
+    </a>
+
+  </div>
+
+  <!-- 🔥 LOGOUT -->
+
+  <div class="mt-auto">
+
+    <hr class="border-secondary">
+
+    <button class="btn btn-warning w-100 fw-semibold"
+            (click)="logout()">
+      🚪 Logout
+    </button>
+
+  </div>
+
+</div>
